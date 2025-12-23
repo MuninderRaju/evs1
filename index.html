@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 1 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #81c784); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #f1f8e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: పరిసరాల విజ్ఞానం (EVS)</h1>
+        <p>Part 1: మన కుటుంబం - ఆహారం - ఆరోగ్యం | Family - Food - Health</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #2e7d32; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #2e7d32;">Quiz Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "అమ్మ, నాన్న మరియు వారి పిల్లలు మాత్రమే ఉండే కుటుంబాన్ని ఏమని పిలుస్తారు? | A family consisting only of parents and their children is called?",
+            options: ["సమిష్టి కుటుంబం | Joint Family", "వ్యష్టి కుటుంబం | Nuclear Family", "పెద్ద కుటుంబం | Big Family", "ఏదీ కాదు | None of these"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది జంతువుల నుండి లభించే ఆహారం కాదు? | Which of the following is NOT food obtained from animals?",
+            options: ["పాలు | Milk", "తేనె | Honey", "పుట్టగొడుగులు | Mushrooms", "గుడ్లు | Eggs"],
+            correct: 2
+        },
+        {
+            q: "శక్తిని ఇచ్చే ఆహార పదార్థాలు అని వేటిని అంటారు? | Which food components are called 'Energy-giving foods'?",
+            options: ["ప్రోటీన్లు | Proteins", "కార్బోహైడ్రేట్లు | Carbohydrates", "విటమిన్లు | Vitamins", "ఖనిజ లవణాలు | Minerals"],
+            correct: 1
+        },
+        {
+            q: "విటమిన్ 'సి' లోపం వల్ల కలిగే వ్యాధి ఏది? | Which disease is caused by the deficiency of Vitamin C?",
+            options: ["బెరి-బెరి | Beri-beri", "రేచీకటి | Night Blindness", "స్కర్వీ | Scurvy", "రికెట్స్ | Rickets"],
+            correct: 2
+        },
+        {
+            q: "మొక్కలలో ఆహారం ఎక్కడ తయారవుతుంది? | Where is food prepared in plants?",
+            options: ["వేర్లు | Roots", "కాండం | Stem", "ఆకులు | Leaves", "పువ్వులు | Flowers"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏది ఉభయహారి (Omnivore)? | Which of the following is an Omnivore?",
+            options: ["ఆవు | Cow", "పులి | Tiger", "ఎలుగుబంటి | Bear", "కుందేలు | Rabbit"],
+            correct: 2
+        },
+        {
+            q: "పిల్లల్లో ప్రోటీన్ల లోపం వల్ల వచ్చే వ్యాధి? | Disease caused by protein deficiency in children is?",
+            options: ["మెరాస్మస్ | Marasmus", "క్వాషియార్కర్ | Kwashiorkor", "గోయిటర్ | Goitre", "రక్తహీనత | Anemia"],
+            correct: 1
+        },
+        {
+            q: "మన శరీరంలో రక్తం గడ్డకట్టడానికి తోడ్పడే విటమిన్? | Which vitamin helps in blood clotting?",
+            options: ["విటమిన్ A", "విటమిన్ D", "విటమిన్ E", "విటమిన్ K"],
+            correct: 3
+        },
+        {
+            q: "సూర్యరశ్మి ద్వారా మనకు లభించే విటమిన్ ఏది? | Which vitamin is produced in our body through sunlight?",
+            options: ["విటమిన్ D", "విటమిన్ B", "విటమిన్ C", "విటమిన్ K"],
+            correct: 0
+        },
+        {
+            q: "అయోడిన్ లోపం వల్ల కలిగే సమస్య ఏమిటి? | What is the problem caused by Iodine deficiency?",
+            options: ["రికెట్స్ | Rickets", "మెడవాపు / గోయిటర్ | Goitre", "స్కర్వీ | Scurvy", "బెరి-బెరి | Beri-beri"],
+            correct: 1
+        },
+        {
+            q: "వరి, గోధుమలు ఏ రకమైన ఆహార పదార్థాలు? | Rice and Wheat are which type of food substances?",
+            options: ["మాంసకృత్తులు | Proteins", "పిండి పదార్థాలు | Carbohydrates", "కొవ్వులు | Fats", "విటమిన్లు | Vitamins"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో సంపూర్ణ ఆహారం అని దేనిని అంటారు? | Which of the following is called a complete food?",
+            options: ["బియ్యం | Rice", "పాలు | Milk", "పండ్లు | Fruits", "కూరగాయలు | Vegetables"],
+            correct: 1
+        },
+        {
+            q: "శరీర నిర్మాణానికి తోడ్పడే ఆహార పదార్థాలు (Body building foods)? | Which foods help in body building?",
+            options: ["కొవ్వులు | Fats", "ప్రోటీన్లు / మాంసకృత్తులు | Proteins", "పిండి పదార్థాలు | Carbohydrates", "విటమిన్లు | Vitamins"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏ విటమిన్ లోపం వల్ల రేచీకటి వస్తుంది? | Night blindness is caused by the deficiency of which vitamin?",
+            options: ["విటమిన్ A", "విటమిన్ C", "విటమిన్ D", "విటమిన్ K"],
+            correct: 0
+        },
+        {
+            q: "మొక్కలలో నీరు మరియు ఖనిజాలను పీల్చుకునే భాగం ఏది? | Which part of the plant absorbs water and minerals?",
+            options: ["ఆకులు | Leaves", "కాండం | Stem", "వేర్లు | Roots", "పువ్వులు | Flowers"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏ పక్షి తన గూడును కుట్టుకుంటుంది (Tailor Bird)? | Which bird sews its nest?",
+            options: ["కాకి | Crow", "దర్జీ పిట్ట | Tailor Bird", "పావురం | Pigeon", "వడ్రంగి పిట్ట | Woodpecker"],
+            correct: 1
+        },
+        {
+            q: "ఆహారం వండటం వల్ల ప్రధాన ప్రయోజనం ఏమిటి? | What is the main advantage of cooking food?",
+            options: ["రుచి పెరుగుతుంది | Increases taste", "క్రిములు నశిస్తాయి | Kills germs", "జీర్ణం సులభమవుతుంది | Easy to digest", "పైవన్నీ | All the above"],
+            correct: 3
+        },
+        {
+            q: "తేనెటీగలు ఆహారాన్ని ఏ రూపంలో నిల్వ చేస్తాయి? | Bees store food in the form of?",
+            options: ["మకరందం | Nectar", "తేనె | Honey", "మైనం | Wax", "ఏదీ కాదు | None"],
+            correct: 1
+        },
+        {
+            q: "నీటిలో కరిగే విటమిన్లు ఏవి? | Which vitamins are water-soluble?",
+            options: ["A, D, E, K", "B complex, C", "A, B, C", "D, E, K"],
+            correct: 1
+        },
+        {
+            q: "రాగి, సజ్జలు ఏ రకమైన ధాన్యాలు? | Ragi and Millets are which type of grains?",
+            options: ["బియ్యం | Rice", "గోధుమలు | Wheat", "తృణధాన్యాలు | Millets", "పప్పులు | Pulses"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏది సహజమైన ఆహార నిల్వ పద్ధతి? | Which is a natural food preservation method?",
+            options: ["ఫ్రిజ్ లో ఉంచడం | Refrigeration", "ఎండబెట్టడం | Drying", "రసాయనాలు కలపడం | Adding chemicals", "ఏదీ కాదు | None"],
+            correct: 1
+        },
+        {
+            q: "మాంసాహార జంతువులకు ఉండే బలమైన పళ్ళు ఏవి? | Which strong teeth do carnivores have?",
+            options: ["కొరుకు పళ్ళు | Incisors", "కోర పళ్ళు | Canines", "నమలు పళ్ళు | Molars", "విసిరే పళ్ళు | Premolars"],
+            correct: 1
+        },
+        {
+            q: "మొక్కల నుండి మాత్రమే ఆహారం పొందే జంతువులను ఏమంటారు? | Animals that eat only plants are called?",
+            options: ["మాంసాహారులు | Carnivores", "శాకాహారులు | Herbivores", "ఉభయహారులు | Omnivores", "విచ్ఛిన్నకారులు | Decomposers"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది మన శరీరానికి రక్షణ ఇచ్చే ఆహారం (Protective food)? | Which of the following is protective food?",
+            options: ["బియ్యం | Rice", "నూనె | Oil", "పండ్లు మరియు కూరగాయలు | Fruits & Vegetables", "చక్కెర | Sugar"],
+            correct: 2
+        },
+        {
+            q: "విటమిన్ 'డి' లోపం వల్ల పిల్లల్లో వచ్చే వ్యాధి? | Disease caused by Vitamin D deficiency in children is?",
+            options: ["బెరి-బెరి | Beri-beri", "రికెట్స్ | Rickets", "స్కర్వీ | Scurvy", "Anemia"],
+            correct: 1
+        },
+        {
+            q: "ఆహారం వృధా కాకుండా ఉండాలంటే ఏమి చేయాలి? | What should be done to avoid food wastage?",
+            options: ["అవసరమైనంతే వండాలి | Cook only required", "ఫ్రిజ్ లో ఉంచాలి | Store in fridge", "అవసరమైన వారికీ పంచాలి | Share with needy", "పైవన్నీ | All the above"],
+            correct: 3
+        },
+        {
+            q: "తేనెలో ఉండే ప్రధాన పోషకాలు ఏమిటి? | What are the main nutrients in honey?",
+            options: ["ప్రోటీన్లు | Proteins", "చక్కెరలు (కార్బోహైడ్రేట్లు) | Sugars", "కొవ్వులు | Fats", "విటమిన్ డి | Vitamin D"],
+            correct: 1
+        },
+        {
+            q: "గుడ్ల నుండి పిల్లలను పొదిగే జంతువులను ఏమంటారు? | Animals that hatch young from eggs are called?",
+            options: ["అండోత్పాదకాలు | Oviparous", "శిశోత్పాదకాలు | Viviparous", "మిశ్రమ ఆహారులు | Omnivores", "ఏదీ కాదు | None"],
+            correct: 0
+        },
+        {
+            q: "క్యాబేజీలో మనం తినే భాగం ఏది? | Which part of the Cabbage do we eat?",
+            options: ["వేరు | Root", "కాండం | Stem", "ఆకులు | Leaves", "విత్తనాలు | Seeds"],
+            correct: 2
+        },
+        {
+            q: "మన శరీరంలో రక్తహీనత (Anemia) దేని లోపం వల్ల వస్తుంది? | Anemia is caused by the deficiency of?",
+            options: ["కాల్షియం | Calcium", "ఐరన్ / ఇనుము | Iron", "మెగ్నీషియం | Magnesium", "భాస్వరం | Phosphorus"],
+            correct: 1
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
